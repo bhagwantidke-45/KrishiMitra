@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Disease Detection - KrishiMitra</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./diseasestyle.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <style>
+
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-inverse">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand" href="../home.html">KrishiMitra</a>
+        </div>
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="../home.html">Home</a></li>
+          <li><a href="#">Disease Detection</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container-fluid hero-section text-center">
+        <h1>Disease Detection</h1>
+        <p class="lead">Select a crop and disease to view information and reference images for easy identification and management.</p>
+    </div>
+
+    <!-- Disease Detection Module -->
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="form-group">
+                    <label for="cropSelect" style="font-weight:600;color:#388e3c;">Select Crop:</label>
+                    <select class="form-control input-lg" id="cropSelect">
+                        <option value="" disabled selected>Select a crop</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="rice">Rice</option>
+                        <option value="cotton">Cotton</option>
+                        <option value="tomato">Tomato</option>
+                        <option value="potato">Potato</option>
+                        <option value="maize">Maize</option>
+                    </select>
+                </div>
+                <div class="form-group" id="diseaseGroup" style="display:none;">
+                    <label for="diseaseSelect" style="font-weight:600;color:#388e3c;">Select Disease:</label>
+                    <select class="form-control input-lg" id="diseaseSelect">
+                        <!-- Options will be loaded dynamically -->
+                    </select>
+                </div>
+                <div id="diseasePanel" class="panel disease-panel" style="display:none;">
+                    <div class="panel-heading" id="diseaseTitle"></div>
+                    <div class="panel-body" id="diseaseDetails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 KrishiMitra. All rights reserved.
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- Disease Detection Script -->
+    <script>
+        // Demo data with reference images (use your own images or links)
+        const diseaseData = {
+            wheat: [
+                {
+                    name: "Rust",
+                    info: "Rust appears as orange, yellow, or brown pustules on leaves and stems. It reduces yield and grain quality.",
+                    image: "https://www.agric.wa.gov.au/sites/gateway/files/styles/original/public/rust%20on%20wheat%20leaf.jpg"
+                },
+                {
+                    name: "Smut",
+                    info: "Smut causes black powdery masses in grains. Use certified seeds and treat seeds before sowing.",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Loose-Smut-in-Wheat.jpg"
+                }
+            ],
+            rice: [
+                {
+                    name: "Blast",
+                    info: "Blast causes diamond-shaped lesions with gray centers on leaves. It spreads rapidly in humid conditions.",
+                    image: "https://www.knowledgebank.irri.org/images/stories/rkb/rice-factsheet/Blast1.jpg"
+                },
+                {
+                    name: "Sheath Blight",
+                    info: "Sheath blight appears as oval or irregular greenish-gray lesions on leaf sheaths near water line.",
+                    image: "https://www.knowledgebank.irri.org/images/stories/rkb/rice-factsheet/Sheath-blight1.jpg"
+                }
+            ],
+            cotton: [
+                {
+                    name: "Leaf Curl",
+                    info: "Leaf curl virus causes upward curling and thickening of leaves, stunted growth, and poor yield.",
+                    image: "https://www.cotton.org/tech/pest/images/leafcurl.jpg"
+                },
+                {
+                    name: "Boll Rot",
+                    info: "Boll rot causes rotting of cotton bolls, often due to fungal infection in humid weather.",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Boll-Rot-in-Cotton.jpg"
+                }
+            ],
+            tomato: [
+                {
+                    name: "Early Blight",
+                    info: "Early blight causes dark concentric spots on lower leaves, leading to yellowing and leaf drop.",
+                    image: "https://www.gardeningknowhow.com/wp-content/uploads/2019/07/tomato-early-blight.jpg"
+                },
+                {
+                    name: "Leaf Curl",
+                    info: "Leaf curl virus causes upward curling and yellowing of leaves, stunted plants, and poor fruit set.",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Tomato-Leaf-Curl-Virus.jpg"
+                }
+            ],
+            potato: [
+                {
+                    name: "Late Blight",
+                    info: "Late blight causes dark brown lesions on leaves and stems, with white mold under humid conditions.",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Late-Blight-in-Potato.jpg"
+                },
+                {
+                    name: "Early Blight",
+                    info: "Early blight causes small, dark, concentric spots on leaves, leading to yellowing and defoliation.",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Early-Blight-in-Potato.jpg"
+                }
+            ],
+            maize: [
+                {
+                    name: "Downy Mildew",
+                    info: "Downy mildew causes yellowing and stunted growth, with white fungal growth on the underside of leaves.",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Downy-Mildew-in-Maize.jpg"
+                },
+                {
+                    name: "Leaf Blight",
+                    info: "Leaf blight causes elongated, tan lesions on leaves, reducing photosynthesis and yield.",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Leaf-Blight-in-Maize.jpg"
+                }
+            ]
+        };
+
+        $('#cropSelect').change(function() {
+            const crop = $(this).val();
+            if (diseaseData[crop]) {
+                const diseases = diseaseData[crop];
+                $('#diseaseSelect').empty().append('<option value="" disabled selected>Select a disease</option>');
+                diseases.forEach((d, idx) => {
+                    $('#diseaseSelect').append(`<option value="${idx}">${d.name}</option>`);
+                });
+                $('#diseaseGroup').show();
+                $('#diseasePanel').hide();
+            } else {
+                $('#diseaseGroup').hide();
+                $('#diseasePanel').hide();
+            }
+        });
+
+        $('#diseaseSelect').change(function() {
+            const crop = $('#cropSelect').val();
+            const idx = $(this).val();
+            if (diseaseData[crop] && diseaseData[crop][idx]) {
+                const disease = diseaseData[crop][idx];
+                $('#diseaseTitle').text(disease.name);
+                $('#diseaseDetails').html(
+                    `<img src="${disease.image}" alt="${disease.name}" class="disease-img"><br>
+                    <strong>About:</strong> ${disease.info}`
+                );
+                $('#diseasePanel').fadeIn();
+            } else {
+                $('#diseasePanel').hide();
+            }
+        });
+    </script>

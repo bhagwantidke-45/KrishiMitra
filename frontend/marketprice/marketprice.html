@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mandi Rates - KrishiMitra</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+     <link rel="stylesheet" href="./pricestyle.css">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <style>
+      
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-inverse">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand" href="../../home.html">KrishiMitra</a>
+        </div>
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="../home.html">Home</a></li>
+          <li><a href="#">Mandi Rates</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container-fluid hero-section text-center">
+        <h1>Mandi Rates</h1>
+        <p class="lead">Check the latest market prices for your crops in different mandis.</p>
+    </div>
+
+    <!-- Market Price Module -->
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2">
+                <div class="form-group">
+                    <label for="marketSelect" style="font-weight:600;color:#388e3c;">Select Market:</label>
+                    <select class="form-control input-lg" id="marketSelect">
+                        <option value="all">All Markets</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="nagpur">Nagpur</option>
+                        <option value="lucknow">Lucknow</option>
+                        <option value="patna">Patna</option>
+                    </select>
+                </div>
+                <div class="panel market-panel">
+                    <div class="panel-heading">Today's Crop Prices</div>
+                    <div class="panel-body table-responsive">
+                        <table class="table table-striped table-bordered" id="priceTable">
+                            <thead>
+                                <tr>
+                                    <th>Market</th>
+                                    <th>Crop</th>
+                                    <th>Min Price (₹/quintal)</th>
+                                    <th>Max Price (₹/quintal)</th>
+                                    <th>Modal Price (₹/quintal)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Prices will be inserted here -->
+                            </tbody>
+                        </table>
+                        <div id="noDataMsg" style="display:none;color:#ef5350;font-weight:600;text-align:center;">
+                            No data available for the selected market.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 KrishiMitra. All rights reserved.
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- Market Price Script (Demo Data) -->
+    <script>
+        const marketPrices = [
+            {market: "Mumbai", crop: "Wheat", min: 2100, max: 2250, modal: 2180},
+            {market: "Mumbai", crop: "Rice", min: 2600, max: 2750, modal: 2680},
+            {market: "Mumbai", crop: "Tomato", min: 900, max: 1200, modal: 1050},
+            {market: "Delhi", crop: "Wheat", min: 2150, max: 2300, modal: 2220},
+            {market: "Delhi", crop: "Rice", min: 2550, max: 2700, modal: 2620},
+            {market: "Delhi", crop: "Potato", min: 700, max: 950, modal: 820},
+            {market: "Nagpur", crop: "Soybean", min: 4200, max: 4450, modal: 4320},
+            {market: "Nagpur", crop: "Cotton", min: 5700, max: 6000, modal: 5850},
+            {market: "Lucknow", crop: "Mustard", min: 4800, max: 5100, modal: 4950},
+            {market: "Lucknow", crop: "Wheat", min: 2120, max: 2280, modal: 2200},
+            {market: "Patna", crop: "Maize", min: 1800, max: 2000, modal: 1900},
+            {market: "Patna", crop: "Rice", min: 2500, max: 2650, modal: 2580}
+        ];
+
+        function renderTable(market) {
+            const tbody = $("#priceTable tbody");
+            tbody.empty();
+            let filtered = market === "all" ? marketPrices : marketPrices.filter(mp => mp.market.toLowerCase() === market);
+            if (filtered.length === 0) {
+                $("#noDataMsg").show();
+                $("#priceTable").hide();
+            } else {
+                $("#noDataMsg").hide();
+                $("#priceTable").show();
+                filtered.forEach(mp => {
+                    tbody.append(
+                        `<tr>
+                            <td>${mp.market}</td>
+                            <td>${mp.crop}</td>
+                            <td>${mp.min}</td>
+                            <td>${mp.max}</td>
+                            <td>${mp.modal}</td>
+                        </tr>`
+                    );
+                });
+            }
+        }
+
+        $(function() {
+            renderTable("all");
+            $("#marketSelect").change(function() {
+                renderTable($(this).val());
+            });
+        });
+    </script>
+</body>
+</html>

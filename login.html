@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Title Page</title>
+        <link rel="stylesheet" href="css/style.css">
+        <!-- Bootstrap CSS -->
+        <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.3/html5shiv.js"></script>
+            <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+        <![endif]-->
+        <style>
+            body {
+                background-color: #f5f5f5;
+            }
+            .container {
+                margin-top: 70px;
+            }
+            .panel {
+                border-radius: 10px;
+            }
+            .panel-heading {
+                background-color: #337ab7;
+                color: white;
+                border-radius: 10px 10px 0 0;
+            }
+            .form-control {
+                border-radius: 5px;
+            }
+            .btn-success {
+                border-radius: 5px;
+            }
+            .text-center {
+                margin-top: 20px;
+            }
+            #toggleLink {
+                color: #337ab7;
+                cursor: pointer;
+            }
+            #toggleLink:hover {
+                text-decoration: underline;
+            }
+            #emailGroup {
+                display: none;
+            }
+            #submitBtn {
+                margin-top: 10px;
+            }
+            .panel-body {
+                padding: 20px;
+            }
+            .panel-default {
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            .form-group label {
+                font-weight: bold;
+            }
+            .form-group input {
+                margin-bottom: 15px;
+            }
+            .form-group p {
+                margin-top: 10px;
+            }
+            .form-group a {
+                color: #337ab7;
+            }
+            .form-group a:hover {
+                text-decoration: underline;
+            }
+            .btn-block {
+                margin-top: 10px;
+            }
+            .text-center span {
+                font-weight: bold;
+            }
+            .text-center a {
+                font-weight: bold;
+            }
+            .text-center a:hover {
+                text-decoration: underline;
+            }
+            @media (max-width: 576px) {
+                .container {
+                    margin-top: 20px;
+                }
+                .panel {
+                    margin: 0 10px;
+                }
+            }
+            @media (min-width: 768px) {
+                .container {
+                    margin-top: 50px;
+                }
+                .panel {
+                    margin: 0 auto;
+                }
+            }
+            @media (min-width: 992px) {
+                .container {
+                    margin-top: 70px;
+                }
+                .panel {
+                    max-width: 600px;
+                }
+            }
+            @media (min-width: 1200px) {
+                .container {
+                    margin-top: 100px;
+                }
+                .panel {
+                    max-width: 800px;
+                }
+            }
+            @media (min-width: 1400px) {
+                .container {
+                    margin-top: 120px;
+                }
+                .panel {
+                    max-width: 1000px;
+                }
+            }
+        </style>
+    </head>
+    <body>    <!-- User Module -->
+    <div class="container" id="user" style="max-width:400px;">
+        <div class="panel panel-default">
+            <div class="panel-heading text-center"><strong>User Login / Register</strong></div>
+            <div class="panel-body">
+               <form id="userForm" action="process_user.php" method="post">
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="form-group" id="emailGroup" style="display:none;">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                 <a href="./home.html"><button type="submit" class="btn btn-success btn-block" id="submitBtn" name="action" value="Login">Login</button></a>
+
+                    <p class="text-center" style="margin-top:10px;">
+                        <span id="toggleText">New user? </span>
+                        <a href="#" id="toggleLink">Register here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+document.getElementById('toggleLink').addEventListener('click', function (e) {
+    e.preventDefault();
+
+    const emailGroup = document.getElementById('emailGroup');
+    const submitBtn = document.getElementById('submitBtn');
+    const toggleText = document.getElementById('toggleText');
+    const toggleLink = document.getElementById('toggleLink');
+
+    const isLogin = submitBtn.value === 'Login';
+
+    if (isLogin) {
+        // Switch to Register
+        emailGroup.style.display = 'block';
+        submitBtn.textContent = 'Register';
+        submitBtn.value = 'Register';
+        toggleText.textContent = 'Already have an account? ';
+        toggleLink.textContent = 'Login here';
+    } else {
+        // Switch to Login
+        emailGroup.style.display = 'none';
+        submitBtn.textContent = 'Login';
+        submitBtn.value = 'Login';
+        toggleText.textContent = 'New user? ';
+        toggleLink.textContent = 'Register here';
+    }
+});
+</script>
+
+        <!-- jQuery -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+        <!-- Bootstrap JavaScript -->
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    </body>
+</html>

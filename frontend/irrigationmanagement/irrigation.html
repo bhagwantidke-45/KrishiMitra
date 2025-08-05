@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Irrigation Management - KrishiMitra</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./irrigationstyle.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-inverse">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand" href="../home.html">KrishiMitra</a>
+        </div>
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="../home.html">Home</a></li>
+          <li><a href="#">Irrigation Management</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container-fluid hero-section text-center">
+        <h1>Irrigation Management</h1>
+        <p class="lead">Get crop-wise irrigation schedules, water-saving tips, and best practices for efficient water use.</p>
+    </div>
+
+    <!-- Irrigation Management Module -->
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="form-group">
+                    <label for="cropSelect" style="font-weight:600;color:#388e3c;">Select Crop:</label>
+                    <select class="form-control input-lg" id="cropSelect">
+                        <option value="" disabled selected>Select a crop</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="rice">Rice</option>
+                        <option value="cotton">Cotton</option>
+                        <option value="maize">Maize</option>
+                        <option value="sugarcane">Sugarcane</option>
+                        <option value="tomato">Tomato</option>
+                    </select>
+                </div>
+                <div id="irrigationPanel" class="panel irrigation-panel" style="display:none;">
+                    <div class="panel-heading" id="irrigationTitle"></div>
+                    <div class="panel-body" id="irrigationDetails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 KrishiMitra. All rights reserved.
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- Irrigation Management Script -->
+    <script>
+        const irrigationData = {
+            wheat: {
+                title: "Wheat Irrigation Schedule & Tips",
+                details: `
+                    <strong>Critical Stages:</strong> Crown root initiation, tillering, jointing, booting, heading, grain filling.<br>
+                    <strong>Frequency:</strong> 4-6 irrigations per season.<br>
+                    <strong>Tips:</strong>
+                    <ul>
+                        <li>First irrigation at 20-25 days after sowing (CRI stage).</li>
+                        <li>Avoid waterlogging and ensure proper drainage.</li>
+                        <li>Use sprinkler or drip irrigation for water saving.</li>
+                    </ul>
+                `
+            },
+            rice: {
+                title: "Rice Irrigation Schedule & Tips",
+                details: `
+                    <strong>Critical Stages:</strong> Transplanting, tillering, panicle initiation, flowering, grain filling.<br>
+                    <strong>Frequency:</strong> Maintain 5-7 cm standing water, drain before harvest.<br>
+                    <strong>Tips:</strong>
+                    <ul>
+                        <li>Continuous flooding is not necessary; alternate wetting and drying saves water.</li>
+                        <li>Level the field for uniform water distribution.</li>
+                    </ul>
+                `
+            },
+            cotton: {
+                title: "Cotton Irrigation Schedule & Tips",
+                details: `
+                    <strong>Critical Stages:</strong> Square formation, flowering, boll formation.<br>
+                    <strong>Frequency:</strong> 6-8 irrigations per season.<br>
+                    <strong>Tips:</strong>
+                    <ul>
+                        <li>Avoid water stress during flowering and boll formation.</li>
+                        <li>Drip irrigation is highly effective for cotton.</li>
+                        <li>Prevent waterlogging to avoid root diseases.</li>
+                    </ul>
+                `
+            },
+            maize: {
+                title: "Maize Irrigation Schedule & Tips",
+                details: `
+                    <strong>Critical Stages:</strong> Knee-high, tasseling, silking, grain filling.<br>
+                    <strong>Frequency:</strong> 4-5 irrigations per season.<br>
+                    <strong>Tips:</strong>
+                    <ul>
+                        <li>First irrigation at knee-high stage (about 30 days after sowing).</li>
+                        <li>Timely irrigation at tasseling and silking is crucial for yield.</li>
+                        <li>Use furrow or drip irrigation for efficiency.</li>
+                    </ul>
+                `
+            },
+            sugarcane: {
+                title: "Sugarcane Irrigation Schedule & Tips",
+                details: `
+                    <strong>Critical Stages:</strong> Germination, tillering, grand growth, maturity.<br>
+                    <strong>Frequency:</strong> 10-15 irrigations per season.<br>
+                    <strong>Tips:</strong>
+                    <ul>
+                        <li>Provide frequent light irrigations during germination.</li>
+                        <li>Mulching helps conserve soil moisture.</li>
+                        <li>Drip irrigation saves water and increases yield.</li>
+                    </ul>
+                `
+            },
+            tomato: {
+                title: "Tomato Irrigation Schedule & Tips",
+                details: `
+                    <strong>Critical Stages:</strong> Flowering, fruit setting, fruit development.<br>
+                    <strong>Frequency:</strong> 8-10 irrigations per season.<br>
+                    <strong>Tips:</strong>
+                    <ul>
+                        <li>Maintain consistent soil moisture, avoid water stress.</li>
+                        <li>Drip irrigation is best for tomatoes.</li>
+                        <li>Avoid overhead irrigation to reduce disease risk.</li>
+                    </ul>
+                `
+            }
+        };
+
+        $('#cropSelect').change(function() {
+            const crop = $(this).val();
+            if (irrigationData[crop]) {
+                $('#irrigationTitle').html(irrigationData[crop].title);
+                $('#irrigationDetails').html(irrigationData[crop].details);
+                $('#irrigationPanel').fadeIn();
+            } else {
+                $('#irrigationPanel').hide();
+            }
+        });
+    </script>
+</body>
+</html>

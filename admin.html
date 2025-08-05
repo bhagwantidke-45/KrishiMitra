@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KrishiMitra - Farmer's Companion</title>
+    <!-- Bootstrap CSS -->
+     <link href="style.css" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <style>
+
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-inverse">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand" href="#">KrishiMitra</a>
+        </div>
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="#user">Welcome Admin</a></li>
+          <li><a href="#modules">Modules</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container-fluid hero-section text-center">
+        <h1>Welcome to KrishiMitra</h1>
+        <p class="lead">Your one-stop solution for all farming needs.<br>
+        <span style="color:#ffd54f;font-weight:600;">Mobile-friendly</span>, easy to use, and available in your language.</p>
+    </div>
+    
+
+    <!-- Modules Grid -->
+    <div class="container" id="modules">
+        <h2 class="text-center">Modules</h2>
+        <div class="row">
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-primary module-card">
+                    <div class="panel-heading">Crop Advisory</div>
+                    <div class="panel-body">Get personalized crop advice based on your location and soil type.</div>
+                    <div class="panel-footer text-center">
+                       <a href="./cropadvisiory/adminadvisiory.php"><button class="btn btn-primary" data-toggle="modal" data-target="#cropAdvisoryModal">Open Module</button></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-info module-card">
+                    <div class="panel-heading">Weather Forecast</div>
+                    <div class="panel-body">Stay updated with accurate weather forecasts for your region.</div>
+                    <div class="panel-footer text-center">
+                      <a href="./weatherforcast/weatherforcast.html"><button class="btn btn-info" data-toggle="modal" data-target="#weatherForecastModal">Open Module</button></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-success module-card">
+                    <div class="panel-heading">Market Prices</div>
+                    <div class="panel-body">Check real-time market prices for your crops.</div>
+                    <div class="panel-footer text-center">
+                        <a href="./marketprice/marketprice.html"><button class="btn btn-success" data-toggle="modal" data-target="#marketPricesModal">Open Module</button></a>
+                    </div>
+                </div>
+            </div>  
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-warning module-card">
+                     <div class="panel-heading">Disease Detection</div>
+                    <div class="panel-body">Identify crop diseases using images and get instant advice.</div>
+                    <div class="panel-footer text-center">
+                       <a href="./diseaseDetection/uploaddisease.php"> <button class="btn btn-info" data-toggle="modal" data-target="#diseaseDetectionModal">Open Module</button></a>
+ </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-danger module-card">
+                    <div class="panel-heading">Irrigation Management</div>
+                    <div class="panel-body">Get tips on efficient irrigation practices to save water and increase yield.</div>
+                    <div class="panel-footer text-center">
+                     <a href="./irrigationmanagement/addirrigation.php"><button class="btn btn-danger" data-toggle="modal" data-target="#irrigationManagementModal">Open Module</button></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-primary module-card">
+                    <div class="panel-heading">Pest Management</div>
+                    <div class="panel-body">Identify pests and get effective management strategies.</div>
+                    <div class="panel-footer text-center">
+                      <a href="./pestmanagement/pestupload.php"> <button class="btn btn-primary" data-toggle="modal" data-target="#pestManagementModal">Open Module</button></a>
+                    </div>
+                </div>
+            </div>  
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-info module-card">
+                    <div class="panel-heading">Fertilizer Management</div>
+                    <div class="panel-body              ">Get recommendations for the right fertilizers based on your crops and soil.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-info" data-toggle="modal" data-target="#fertilizerManagementModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-success module-card">
+                    <div class="panel-heading">Crop Insurance</div>
+                    <div class="panel-body">Learn about crop insurance options and how to protect your investment.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-success" data-toggle="modal" data-target="#cropInsuranceModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-warning module-card">
+                    <div class="panel-heading">Organic Farming</div>
+                    <div class="panel-body">Explore organic farming techniques and benefits.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-warning" data-toggle="modal" data-target="#organicFarmingModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-danger module-card">
+                    <div class="panel-heading">Crop Rotation</div>
+                    <div class="panel-body">Learn about the benefits of crop rotation and how to implement it.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-danger" data-toggle="modal" data-target="#cropRotationModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-primary module-card">
+                    <div class="panel-heading">Irrigation Scheduling</div>
+                    <div class="panel-body">Get personalized irrigation schedules based on weather and soil conditions.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#irrigationSchedulingModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-info module-card">
+                   
+                    <div class="panel-heading">Soil Health</div>
+                    <div class="panel-body">Learn about soil health and get recommendations for improvement.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-warning" data-toggle="modal" data-target="#soilHealthModal">Open Module</button>
+                   
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-success module-card">
+                   <div class="panel-heading">Treatment & Recommendations</div>
+                    <div class="panel-body">Get expert treatment plans and recommendations for your crops.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-success" data-toggle="modal" data-target="#cropAdvisoryModal">Open Module</button>
+                    
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-warning module-card">
+                      <div class="panel-heading">Crop & Soil Health Tips</div>
+                    <div class="panel-body">Best practices for healthy crops and soil management.</div>
+                     <div class="panel-footer text-center">
+
+                        <button class="btn btn-warning" data-toggle="modal" data-target="#weatherForecastModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-danger module-card">
+                   <div class="panel-heading">Weather Alerts</div>
+                    <div class="panel-body">Stay updated with real-time weather alerts for your area.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-danger" data-toggle="modal" data-target="#weatherAlertsModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-primary module-card">
+                    <div class="panel-heading">Government Schemes</div>
+                    <div class="panel-body">Latest government schemes and subsidies for farmers.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#governmentSchemesModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-info module-card">
+                    <div class="panel-heading">Mandi Rates</div>
+                    <div class="panel-body">Check daily mandi (market) rates for your crops.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-info" data-toggle="modal" data-target="#mandiRatesModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+                
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-success module-card">
+                    <div class="panel-heading">Fertilizer Suggestion</div>
+                    <div class="panel-body">Get fertilizer suggestions based on your crop and soil.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-success" data-toggle="modal" data-target="#fertilizerSuggestionModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                <div class="row">
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-warning module-card">
+                   <div class="panel-heading">Seed & Crop Suggestions</div>
+                    <div class="panel-body">Find the best seeds and crops for your region and season.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-warning" data-toggle="modal" data-target="#seedCropSuggestionsModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-danger module-card">
+                    <div class="panel-heading">Expert Help & Community</div>
+                    <div class="panel-body">Ask experts and connect with other farmers in the community.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-danger" data-toggle="modal" data-target="#expertHelpCommunityModal">Open Module</button>
+                    </div>
+                </div>
+        
+        </div>
+        
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-primary module-card">
+                    <div class="panel-heading">Learning Center</div>
+                    <div class="panel-body">Access guides, videos, and articles to improve your skills.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#learningCenterModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+             <div class="row">
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-info module-card">
+                   <div class="panel-heading">Machinery Rental</div>
+                    <div class="panel-body">Find and rent farming machinery easily.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-info" data-toggle="modal" data-target="#machineryRentalModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-success module-card">
+                    <div class="panel-heading">Voice & WhatsApp Chatbot</div>
+                    <div class="panel-body">Get help via voice or WhatsApp chatbot in your language.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-success" data-toggle="modal" data-target="#voiceWhatsAppChatbotModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+        
+        
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-warning module-card">
+                    <div class="panel-heading">Offline Functionality</div>
+                    <div class="panel-body">Access important features even without internet.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-warning" data-toggle="modal" data-target="#offlineFunctionalityModal">Open Module</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 col-md-4">
+                <div class="panel panel-danger module-card">
+                     <div class="panel-heading">Language & Accessibility</div>
+                    <div class="panel-body">Use the website in your preferred language and with accessibility support.</div>
+                    <div class="panel-footer text-center">
+                        <button class="btn btn-danger" data-toggle="modal" data-target="#languageAccessibilityModal">Open Module</button>
+                    </div>
+                </div>  
+            </div>
+        
+</div>
+</div>
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 KrishiMitra. All rights reserved.
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- User Module Toggle Script -->
+   <!-- <script>
+        // Toggle between login and registration
+        $(document).ready(function() {
+            // Initially set to login mode
+            $('#emailGroup').hide(); // Hide email field for login
+            $('#submitBtn').text('Login');
+            $('#toggleText').text('New user? ');
+            $('#toggleLink').text('Register here');
+        });
+        var isLogin = true;
+        $('#toggleLink').click(function(e){
+            e.preventDefault();
+            isLogin = !isLogin;
+            if(isLogin){
+                $('#submitBtn').text('Login');
+                $('#toggleText').text('New user? ');
+                $('#toggleLink').text('Register here');
+                $('#emailGroup').hide();
+            }else{
+                $('#submitBtn').text('Register');
+                $('#toggleText').text('Already have an account? ');
+                $('#toggleLink').text('Login here');
+                $('#emailGroup').show();
+            }
+        });    </script> -->
+</body>
+</html>

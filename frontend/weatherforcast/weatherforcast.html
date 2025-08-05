@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather Forecast - KrishiMitra</title>
+    <!-- Bootstrap CSS -->
+     <link rel="stylesheet" href="./weatherstyle.css">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-inverse">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand" href="../home.html">KrishiMitra</a>
+        </div>
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="../home.html">Home</a></li>
+          <li><a href="#">Weather Forecast</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container-fluid hero-section text-center">
+        <h1>Weather Forecast</h1>
+        <p class="lead">Get the latest weather updates and alerts for your location to plan your farming activities better.</p>
+    </div>
+
+    <!-- Weather Forecast Module -->
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="form-group">
+                    <label for="locationInput" style="font-weight:600;color:#388e3c;">Enter Your Location:</label>
+                    <input type="text" class="form-control input-lg" id="locationInput" placeholder="e.g. Mumbai, Delhi, Village Name">
+                </div>
+                <button class="btn btn-success btn-block" id="getWeatherBtn" style="margin-bottom:20px;">Get Weather</button>
+                <div id="weatherPanel" class="panel weather-panel" style="display:none;">
+                    <div class="panel-heading" id="weatherTitle"></div>
+                    <div class="panel-body" id="weatherDetails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 KrishiMitra. All rights reserved.
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- Weather Forecast Script (Demo with Static Data) -->
+    <script>
+        // You can replace this with a real API call for live weather
+        function getDemoWeather(location) {
+            // Demo data for a few locations
+            const demoData = {
+                mumbai: {
+                    title: "Mumbai Weather",
+                    details: `
+                        <strong>Temperature:</strong> 32°C<br>
+                        <strong>Condition:</strong> Partly Cloudy<br>
+                        <strong>Rainfall:</strong> 2 mm<br>
+                        <strong>Humidity:</strong> 78%<br>
+                        <strong>Wind:</strong> 12 km/h SW<br>
+                        <strong>Advisory:</strong> Light rain expected. Good time for sowing paddy. Avoid pesticide spraying today.
+                    `
+                },
+                delhi: {
+                    title: "Delhi Weather",
+                    details: `
+                        <strong>Temperature:</strong> 36°C<br>
+                        <strong>Condition:</strong> Sunny<br>
+                        <strong>Rainfall:</strong> 0 mm<br>
+                        <strong>Humidity:</strong> 40%<br>
+                        <strong>Wind:</strong> 10 km/h NW<br>
+                        <strong>Advisory:</strong> No rain expected. Irrigate vegetable crops. Avoid field work during peak afternoon.
+                    `
+                },
+                patna: {
+                    title: "Patna Weather",
+                    details: `
+                        <strong>Temperature:</strong> 30°C<br>
+                        <strong>Condition:</strong> Thunderstorms<br>
+                        <strong>Rainfall:</strong> 8 mm<br>
+                        <strong>Humidity:</strong> 85%<br>
+                        <strong>Wind:</strong> 15 km/h E<br>
+                        <strong>Advisory:</strong> Heavy rain alert. Drain excess water from fields. Delay fertilizer application.
+                    `
+                }
+            };
+            const key = location.trim().toLowerCase();
+            return demoData[key] || {
+                title: "Weather Forecast",
+                details: `
+                    <strong>Temperature:</strong> 28-36°C<br>
+                    <strong>Condition:</strong> Data not available for this location.<br>
+                    <strong>Advisory:</strong> Please check with your local weather office or try a nearby city.
+                `
+            };
+        }
+
+        $('#getWeatherBtn').click(function() {
+            const location = $('#locationInput').val();
+            if (location.trim() === "") {
+                alert("Please enter your location.");
+                return;
+            }
+            const weather = getDemoWeather(location);
+            $('#weatherTitle').html(weather.title);
+            $('#weatherDetails').html(weather.details);
+            $('#weatherPanel').fadeIn();
+        });
+    </script>

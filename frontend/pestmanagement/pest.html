@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pest Management - KrishiMitra</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./peststyle.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <style>
+      
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-inverse">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand" href="../home.html">KrishiMitra</a>
+        </div>
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="../home.html">Home</a></li>
+          <li><a href="#">Pest Management</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container-fluid hero-section text-center">
+        <h1>Pest Management</h1>
+        <p class="lead">Select a crop and pest to view identification, management strategies, and reference images.</p>
+    </div>
+
+    <!-- Pest Management Module -->
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="form-group">
+                    <label for="cropSelect">Select Crop:</label>
+                    <select class="form-control input-lg" id="cropSelect">
+                        <option value="" disabled selected>Select a crop</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="rice">Rice</option>
+                        <option value="cotton">Cotton</option>
+                        <option value="tomato">Tomato</option>
+                        <option value="potato">Potato</option>
+                        <option value="maize">Maize</option>
+                    </select>
+                </div>
+                <div class="form-group" id="pestGroup" style="display:none;">
+                    <label for="pestSelect">Select Pest:</label>
+                    <select class="form-control input-lg" id="pestSelect">
+                        <!-- Options will be loaded dynamically -->
+                    </select>
+                </div>
+                <div id="pestPanel" class="panel pest-panel" style="display:none;">
+                    <div class="panel-heading" id="pestTitle"></div>
+                    <div class="panel-body" id="pestDetails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 KrishiMitra. All rights reserved.
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- Pest Management Script -->
+    <script>
+        // Demo data with reference images (replace with your own images/links as needed)
+        const pestData = {
+            wheat: [
+                {
+                    name: "Aphids",
+                    info: "Small green insects that suck sap from leaves and stems, causing yellowing and stunted growth.",
+                    management: "<ul><li>Spray neem oil or recommended insecticides.</li><li>Encourage natural predators like ladybugs.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Aphids-in-Wheat.jpg"
+                },
+                {
+                    name: "Armyworm",
+                    info: "Caterpillars that feed on leaves, causing defoliation and yield loss.",
+                    management: "<ul><li>Handpick larvae in early stages.</li><li>Use pheromone traps and recommended insecticides.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Armyworm-in-Wheat.jpg"
+                }
+            ],
+            rice: [
+                {
+                    name: "Brown Planthopper",
+                    info: "Brown insects that suck sap from rice plants, causing hopper burn and plant death.",
+                    management: "<ul><li>Maintain proper water level.</li><li>Use resistant varieties and recommended insecticides.</li></ul>",
+                    image: "https://www.knowledgebank.irri.org/images/stories/rkb/rice-factsheet/Brown-planthopper1.jpg"
+                },
+                {
+                    name: "Stem Borer",
+                    info: "Larvae bore into stems, causing dead hearts and whiteheads.",
+                    management: "<ul><li>Remove and destroy affected tillers.</li><li>Use light traps and recommended insecticides.</li></ul>",
+                    image: "https://www.knowledgebank.irri.org/images/stories/rkb/rice-factsheet/Stem-borer1.jpg"
+                }
+            ],
+            cotton: [
+                {
+                    name: "Bollworm",
+                    info: "Larvae bore into cotton bolls, causing damage and yield loss.",
+                    management: "<ul><li>Use pheromone traps and Bt cotton.</li><li>Spray recommended insecticides at economic threshold level.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Bollworm-in-Cotton.jpg"
+                },
+                {
+                    name: "Whitefly",
+                    info: "Tiny white insects that suck sap and transmit leaf curl virus.",
+                    management: "<ul><li>Use yellow sticky traps.</li><li>Spray neem oil or recommended insecticides.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Whitefly-in-Cotton.jpg"
+                }
+            ],
+            tomato: [
+                {
+                    name: "Fruit Borer",
+                    info: "Larvae bore into fruits, causing holes and rotting.",
+                    management: "<ul><li>Handpick and destroy infested fruits.</li><li>Use pheromone traps and recommended sprays.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Fruit-Borer-in-Tomato.jpg"
+                },
+                {
+                    name: "Whitefly",
+                    info: "Tiny white insects that suck sap and transmit viruses.",
+                    management: "<ul><li>Use yellow sticky traps.</li><li>Spray neem oil or recommended insecticides.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Whitefly-in-Tomato.jpg"
+                }
+            ],
+            potato: [
+                {
+                    name: "Potato Tuber Moth",
+                    info: "Larvae bore into tubers and stems, causing tunnels and rot.",
+                    management: "<ul><li>Use healthy seed tubers.</li><li>Apply recommended insecticides and earth up plants.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Potato-Tuber-Moth.jpg"
+                },
+                {
+                    name: "Aphids",
+                    info: "Small green insects that suck sap, causing yellowing and virus transmission.",
+                    management: "<ul><li>Spray neem oil or recommended insecticides.</li><li>Encourage natural predators.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Aphids-in-Potato.jpg"
+                }
+            ],
+            maize: [
+                {
+                    name: "Stem Borer",
+                    info: "Larvae bore into stems, causing dead hearts and reduced yield.",
+                    management: "<ul><li>Remove and destroy affected plants.</li><li>Use light traps and recommended insecticides.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2015/04/Stem-Borer-in-Maize.jpg"
+                },
+                {
+                    name: "Fall Armyworm",
+                    info: "Caterpillars feed on leaves, causing holes and defoliation.",
+                    management: "<ul><li>Handpick larvae in early stages.</li><li>Use pheromone traps and recommended sprays.</li></ul>",
+                    image: "https://www.agrifarming.in/wp-content/uploads/2019/06/Fall-Armyworm-in-Maize.jpg"
+                }
+            ]
+        };
+
+        $('#cropSelect').change(function() {
+            const crop = $(this).val();
+            if (pestData[crop]) {
+                const pests = pestData[crop];
+                $('#pestSelect').empty().append('<option value="" disabled selected>Select a pest</option>');
+                pests.forEach((p, idx) => {
+                    $('#pestSelect').append(`<option value="${idx}">${p.name}</option>`);
+                });
+                $('#pestGroup').show();
+                $('#pestPanel').hide();
+            } else {
+                $('#pestGroup').hide();
+                $('#pestPanel').hide();
+            }
+        });
+
+        $('#pestSelect').change(function() {
+            const crop = $('#cropSelect').val();
+            const idx = $(this).val();
+            if (pestData[crop] && pestData[crop][idx]) {
+                const pest = pestData[crop][idx];
+                $('#pestTitle').text(pest.name);
+                $('#pestDetails').html(
+                    `<img src="${pest.image}" alt="${pest.name}" class="pest-img"><br>
+                    <strong>About:</strong> ${pest.info}<br>
+                    <strong>Management:</strong> ${pest.management}`
+                );
+                $('#pestPanel').fadeIn();
+            } else {
+                $('#pestPanel').hide();
+            }
+        });
+    </script>
+</body>

@@ -1,0 +1,74 @@
+ body {
+            background: linear-gradient(135deg, #e0ffe6 0%, #f8f9fa 100%);
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .navbar-inverse {
+            background: linear-gradient(90deg, #388e3c 60%, #43a047 100%);
+            border: none;
+        }
+        .navbar-inverse .navbar-brand {
+            color: #fff !important;
+            font-weight: 700;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+        .navbar-inverse .navbar-nav>li>a {
+            color: #fff !important;
+            font-weight: 500;
+        }
+        .navbar-inverse .navbar-nav>li>a:hover {
+            background: #2e7031 !important;
+        }
+        .hero-section {
+            background: linear-gradient(120deg, #a8e063 0%, #56ab2f 100%);
+            color: #fff;
+            padding: 40px 20px 25px 20px;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 24px rgba(56,142,60,0.08);
+        }
+        .hero-section h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .hero-section .lead {
+            font-size: 1.15em;
+            font-weight: 400;
+        }
+        .irrigation-panel {
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(56,142,60,0.10);
+            border: none;
+            margin-bottom: 30px;
+            background: #fff;
+        }
+        .irrigation-panel .panel-heading {
+            background: #388e3c;
+            color: #fff;
+            border-radius: 16px 16px 0 0;
+            font-size: 1.2em;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .irrigation-panel .panel-body {
+            font-size: 1.08em;
+            color: #444;
+            background: #fff;
+            border-radius: 0 0 16px 16px;
+        }
+        .footer {
+            background: linear-gradient(90deg, #388e3c 60%, #43a047 100%);
+            color: #fff;
+            padding: 18px 0;
+            text-align: center;
+            margin-top: 50px;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -2px 12px rgba(56,142,60,0.10);
+        }
+        @media (max-width: 767px) {
+            .hero-section { padding: 25px 10px 15px 10px; }
+            .irrigation-panel { margin-bottom: 18px; }
+        }

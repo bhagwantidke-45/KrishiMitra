@@ -1,0 +1,797 @@
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            margin-bottom: 0;
+        }
+        .hero-section {
+            background: url('https://source.unsplash.com/1600x900/?farming,agriculture') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+        }
+        .module-card {
+            margin-bottom: 20px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #343a40;
+            color: white;
+        }
+
+
+        .module-card .panel-heading {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .module-card .panel-body {
+            font-size: 0.9em;
+            color: #555;
+        }
+        .hero-section h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .hero-section p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+        .navbar-nav > li > a {
+            font-size: 1.1em;
+        }
+        .container {
+            margin-top: 20px;
+        }
+        .panel {
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .panel-default {
+            border-color: #ddd;
+        }
+        .panel-default > .panel-heading {
+            background-color: #f5f5f5;
+            color: #333;
+            font-weight: bold;
+        }
+        .panel-default > .panel-body {
+            background-color: #fff;
+        }
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .form-group label {
+            font-weight: bold;
+        }
+        .form-control {
+            border-radius: 4px;
+            box-shadow: none;
+            border-color: #ccc;
+        }
+        .form-control:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+        }
+        .panel-body p {
+            margin: 0;
+        }
+        .panel-body a {
+            color: #007bff;
+        }
+        .panel-body a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        .module-card .panel-heading {
+            background-color: #007bff;
+            color: white;
+        }
+        .module-card .panel-heading:hover {
+            background-color: #0056b3;
+        }
+        .module-card .panel-body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .module-card .panel-body:hover {
+            background-color: #e9ecef;
+        }
+        .hero-section p span {
+            font-weight: 600;
+            color: #ffd54f;
+        }
+        .navbar-nav > li > a {
+            color: #fff;
+        }
+        .navbar-nav > li > a:hover {
+            color: #ffd54f;
+        }
+        .navbar-inverse {
+            background-color: #343a40;
+            border-color: #454d55;
+        }
+        .navbar-inverse .navbar-brand {
+            color: #fff;
+        }
+        .navbar-inverse .navbar-brand:hover {
+            color: #ffd54f;
+        }
+        .navbar-inverse .navbar-nav > li > a {
+            color: #fff;
+        }
+        .navbar-inverse .navbar-nav > li > a:hover {
+            color: #ffd54f;
+        }
+        .navbar-inverse .navbar-nav > .active > a {
+            color: #ffd54f;
+            background-color: #343a40;
+        }
+
+        .navbar-inverse .navbar-nav > .active > a:hover {
+            color: #fff;
+            background-color: #343a40;
+        }
+        .navbar-inverse .navbar-nav > .disabled > a {
+            color: #777;
+        }
+        .navbar-inverse .navbar-nav > .disabled > a:hover {
+            color: #fff;
+            background-color: #343a40;
+        }
+        .navbar-inverse .navbar-toggle {
+            border-color: #ddd;
+        }
+        .navbar-inverse .navbar-toggle:hover,
+        .navbar-inverse .navbar-toggle:focus {
+            background-color: #ddd;
+        }
+        .navbar-inverse .navbar-toggle .icon-bar {
+            background-color: #fff;
+        }
+        .navbar-inverse .navbar-collapse {
+            border-color: #ddd;
+        }
+        .navbar-inverse .navbar-collapse.in {
+            background-color: #343a40;
+        }
+        .navbar-inverse .navbar-collapse .navbar-nav > li > a {
+            color: #fff;
+        }
+        .navbar-inverse .navbar-collapse .navbar-nav > li > a:hover {
+            color: #ffd54f;
+        }
+
+        .navbar-inverse .navbar-collapse .navbar-nav > .active > a {
+            color: #ffd54f;
+            background-color: #343a40;
+        }
+        .navbar-inverse .navbar-collapse .navbar-nav > .active > a:hover {
+            color: #fff;
+            background-color: #343a40;
+        }
+        .navbar-inverse .navbar-collapse .navbar-nav > .disabled > a {
+            color: #777;
+        }
+        .navbar-inverse .navbar-collapse .navbar-nav > .disabled > a:hover {
+            color: #fff;
+            background-color: #343a40;
+        }
+        .navbar-inverse .navbar-form {
+            border-color: #ddd;
+        }
+        .navbar-inverse .navbar-form .form-group {
+            margin-right: 10px;
+        }
+        .navbar-inverse .navbar-form .form-control {
+            background-color: #fff;
+            border-color: #ddd;
+        }
+        .navbar-inverse .navbar-form .form-control:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+        }
+        .navbar-inverse .navbar-form .btn {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: #fff;
+        }
+        .navbar-inverse .navbar-form .btn:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+        .navbar-inverse .navbar-form .btn:focus {
+            box-shadow: 0 0 0 0.2rem rgba(40,167,69,.25);
+        }
+        .navbar-inverse .navbar-form .btn:active {
+            background-color: #1e7e34;
+            border-color: #1c7430;
+        }
+        .navbar-inverse .navbar-form .btn:active:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+        .navbar-inverse .navbar-form .btn:active:focus {
+            box-shadow: 0 0 0 0.2rem rgba(40,167,69,.25);
+        }
+        .navbar-inverse .navbar-form .btn:disabled {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            color: #fff;
+        }
+        .navbar-inverse .navbar-form .btn:disabled:hover {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .navbar-inverse .navbar-form .btn:disabled:focus {
+            box-shadow: none;
+        }
+        .navbar-inverse .navbar-form .btn:disabled:active {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .navbar-inverse .navbar-form .btn:disabled:active:hover {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .navbar-inverse .navbar-form .btn:disabled:active:focus {
+            box-shadow: none;
+        }
+        .navbar-inverse .navbar-form .btn:focus {
+            box-shadow: 0 0 0 0.2rem rgba(40,167,69,.25);
+        }
+        .navbar-inverse .navbar-form .btn:active {
+            background-color: #1e7e34;
+            border-color: #1c7430;
+        }
+        .navbar-inverse .navbar-form .btn:active:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+        .navbar-inverse .navbar-form .btn:active:focus {
+            box-shadow: 0 0 0 0.2rem rgba(40,167,69,.25);
+        }
+        .navbar-inverse .navbar-form .btn:disabled {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            color: #fff;
+        }
+        .navbar-inverse .navbar-form .btn:disabled:hover {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .navbar-inverse .navbar-form .btn:disabled:focus {
+            box-shadow: none;
+        }
+
+        .navbar-inverse .navbar-form .btn:disabled:active {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .navbar-inverse .navbar-form .btn:disabled:active:hover {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .navbar-inverse .navbar-form .btn:disabled:active:focus {
+            box-shadow: none;
+        }
+        .navbar-inverse .navbar-form .btn-lg {
+            padding: 10px 20px;
+            font-size: 18px;
+        }
+        .navbar-inverse .navbar-form .btn-sm {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        .navbar-inverse .navbar-form .btn-xs {
+            padding: 3px 6px;
+            font-size: 12px;
+        }
+        .navbar-inverse .navbar-form .form-control-lg {
+            height: 50px;
+            font-size: 18px;
+        }
+        .navbar-inverse .navbar-form .form-control-sm {
+            height: 30px;
+            font-size: 14px;
+        }
+        .navbar-inverse .navbar-form .form-control-xs {
+            height: 24px;
+            font-size: 12px;
+        }
+        .navbar-inverse .navbar-form .form-group-lg {
+            margin-bottom: 20px;
+        }
+        .navbar-inverse .navbar-form .form-group-sm {
+            margin-bottom: 10px;
+        }
+        .navbar-inverse .navbar-form .form-group-xs {
+            margin-bottom: 5px;
+        }
+        .navbar-inverse .navbar-form .has-success .form-control {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40,167,69,.25);
+        }
+        .navbar-inverse .navbar-form .has-success .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40,167,69,.25);
+        }
+        .navbar-inverse .navbar-form .has-error .form-control {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+        }
+        .navbar-inverse .navbar-form .has-error .form-control:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+        }
+        .navbar-inverse .navbar-form .has-feedback .form-control {
+            padding-right: 40px;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback {
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 2;
+            display: block;
+            width: 34px;
+            height: 34px;
+            line-height: 34px;
+            text-align: center;
+            pointer-events: none;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:after {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:before {
+            content: "";
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-success:before {
+            content: "\f00c"; /* FontAwesome check icon */
+            font-family: 'FontAwesome';
+            color: #28a745;
+        }
+        .navbar-inverse .navbar-form .form-control-feedback.has-error:after {
+            content: "\f00d"; /* FontAwesome times icon */
+            font-family: 'FontAwesome';
+            color: #dc3545;
+        }
+        
